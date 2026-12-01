@@ -1,6 +1,6 @@
 import com.github.benmanes.gradle.versions.updates.DependencyUpdatesTask
-import org.gradle.api.JavaVersion.VERSION_17
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+import org.gradle.api.JavaVersion.VERSION_25
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_25
 import org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile
 
 plugins {
@@ -19,7 +19,7 @@ plugins {
 allprojects {
     group = "nl.strmark"
     version = "0.0.1-SNAPSHOT"
-    java.sourceCompatibility = VERSION_17
+    java.sourceCompatibility = VERSION_25
 
     repositories {
         mavenCentral()
@@ -59,7 +59,7 @@ allprojects {
 tasks.withType<KotlinJvmCompile> {
     compilerOptions {
         freeCompilerArgs = listOf("-Xjsr305=strict")
-        jvmTarget = JVM_17
+        jvmTarget = JVM_25
     }
 }
 
@@ -68,7 +68,7 @@ tasks.withType<Test> {
 }
 
 tasks.withType<Wrapper> {
-    gradleVersion = "9.9.2"
+    gradleVersion = "9.9.3"
 }
 
 tasks.withType<DependencyUpdatesTask> {
