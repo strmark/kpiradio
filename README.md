@@ -15,7 +15,7 @@ sudo apt-get update
 sudo apt-get install git vlc
 ```
 
-I've used the jdk 17 in the project so download a jdk from i.e https://adoptium.net/.
+The project targets JDK 25. Download a JDK 25 distribution from https://adoptium.net/.
 
 Clone the project
 ``` bash

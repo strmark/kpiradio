@@ -1,5 +1,6 @@
 import com.github.benmanes.gradle.versions.updates.DependencyUpdatesTask
 import org.gradle.api.JavaVersion.VERSION_25
+import org.gradle.jvm.toolchain.JavaLanguageVersion
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_25
 import org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile
 
@@ -20,6 +21,8 @@ allprojects {
     group = "nl.strmark"
     version = "0.0.1-SNAPSHOT"
     java.sourceCompatibility = VERSION_25
+    java.targetCompatibility = VERSION_25
+    java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
     repositories {
         mavenCentral()
@@ -68,7 +71,7 @@ tasks.withType<Test> {
 }
 
 tasks.withType<Wrapper> {
-    gradleVersion = "9.9.3"
+    gradleVersion = "9.9.4"
 }
 
 tasks.withType<DependencyUpdatesTask> {
@@ -97,4 +100,3 @@ fun isNonStable(version: String): Boolean {
     val isStable = stableKeyword || regex.matches(version)
     return isStable.not()
 }
-
