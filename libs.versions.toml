@@ -1,6 +1,6 @@
 [versions]
 dependencymanagement = "1.1.7"
-flyway = "13.14.0"
+flyway = "13.15.0"
 flywaydb = "10.26.5"
 h2db = "2.5.252"
 jackson = "3.3.1"
